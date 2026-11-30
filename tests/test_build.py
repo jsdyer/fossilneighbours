@@ -54,8 +54,8 @@ class BuildTests(unittest.TestCase):
         out = self.root / "dist"
         sitemap = ET.parse(out / "sitemap.xml")
         paths = [row.text.removeprefix("https://coolcode.ca/fossilneighbours/") for row in sitemap.findall(".//{*}loc")]
-        self.assertEqual(len(paths), len(data["collections"]) + len(data["presets"]) + 1)
-        self.assertEqual(set(paths), {p.parent.relative_to(out).as_posix()+"/" for p in (out/"records").rglob("index.html")})
+        self.assertEqual(len(paths), len(data["collections"]) + len(data["presets"]) + 3 + len(json.loads((out/"nearby-places.json").read_text())))
+        self.assertEqual(set(paths), {"", "nearby/"} | {p.parent.relative_to(out).as_posix()+"/" for p in (out/"records").rglob("index.html")})
         for path in paths:
             content = (out / path / "index.html").read_text()
             self.assertIn(f'<link rel="canonical" href="https://coolcode.ca/fossilneighbours/{path}">',content)

@@ -31,3 +31,15 @@ class SourceTests(unittest.TestCase):
         for record in data["occurrences"]:
             self.assertIn(record["col"], collections)
             self.assertIn(str(record["ref"]), data["references"])
+
+class NationalSourceTests(unittest.TestCase):
+    def test_reconcile_occurrences_and_reported_names(self):
+        from nearby_source import compile_catalogue
+        row=dict(oid="col:123",cc2="CA",lat=55,lng=-90,nam="Example",eag=80,lag=70,noc=2,oei="Example",rid="ref:3")
+        data=[dict(oid="occ:9",cid="col:123",tna="Accepted"),dict(oid="occ:10",cid="col:123",idn="Reported")]
+        result=compile_catalogue([row],data)[0]
+        self.assertEqual(result['fossils'],[('Accepted',1),('Reported',1)])
+        with self.assertRaisesRegex(ValueError,'Occurrence count mismatch'):
+            compile_catalogue([row],data[:1])
+        with self.assertRaisesRegex(ValueError,'Duplicate occurrence'):
+            compile_catalogue([row],[data[0],data[0]])

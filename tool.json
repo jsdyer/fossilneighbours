@@ -1,7 +1,7 @@
 {
   "id": "fossilneighbours",
   "title": "Fossil Neighbours",
-  "description": "Explore the fossils recorded at Joggins and Haslam, then compare Canadian collections whose ages overlap.",
+  "description": "Find Canadian fossil collections within a radius, explore recorded fossil names and ages, or compare Joggins and Haslam with other formations.",
   "category": "places",
   "tags": [
     "paleontology",
@@ -18,7 +18,7 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "Paleobiology Database collections, occurrence identifications and references document the Joggins and Haslam formations and selected age peers.",
+    "detail": "Paleobiology Database collections and occurrences cover Canada, with additional source papers and age comparisons for the Joggins and Haslam formations.",
     "cadence": "Monthly",
     "probes": [
       {
@@ -32,6 +32,19 @@
             "count"
           ],
           "unit": "occurrence records"
+        }
+      },
+      {
+        "label": "National records retrieved",
+        "url": "https://coolcode.ca/fossilneighbours/data/nearby-status.json",
+        "path": [
+          "retrieved"
+        ],
+        "count_at": {
+          "path": [
+            "occurrences"
+          ],
+          "unit": "national occurrence records"
         }
       }
     ]

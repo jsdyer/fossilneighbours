@@ -1,0 +1,8 @@
+[
+  {"slug":"drumheller","name":"Drumheller, Alberta","latitude":51.465,"longitude":-112.71,"radius":50},
+  {"slug":"ottawa","name":"Ottawa, Ontario","latitude":45.4215,"longitude":-75.6972,"radius":50},
+  {"slug":"joggins","name":"Joggins, Nova Scotia","latitude":45.6895,"longitude":-64.4487,"radius":50},
+  {"slug":"winnipeg","name":"Winnipeg, Manitoba","latitude":49.8951,"longitude":-97.1384,"radius":50},
+  {"slug":"whitehorse","name":"Whitehorse, Yukon","latitude":60.7212,"longitude":-135.0568,"radius":50},
+  {"slug":"st-johns","name":"St. John’s, Newfoundland and Labrador","latitude":47.5615,"longitude":-52.7126,"radius":50}
+]

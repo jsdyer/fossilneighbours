@@ -3,7 +3,7 @@
 [Explore the fossil collections](https://coolcode.ca/fossilneighbours/)
 
 <!-- coolcode:guide -->
-Start with the Coal Mine Point fossil profile to see the original identifications and accepted names. Follow a collection with overlapping age bounds or with matching accepted PBDB taxon IDs. Switch to Haslam on Vancouver Island to compare its much younger collections with Canadian collections whose age ranges overlap.
+Search a radius around your own coordinates or start with the saved Drumheller and Ottawa comparisons. Open the Coal Mine Point fossil profile to see the original identifications and accepted names. Follow a collection with overlapping age bounds or with matching accepted PBDB taxon IDs. Switch to Haslam on Vancouver Island to compare its much younger collections with Canadian collections whose age ranges overlap.
 <!-- /coolcode:guide -->
 
 ## Reading the records
@@ -11,6 +11,16 @@ Start with the Coal Mine Point fossil profile to see the original identification
 The formation view counts PBDB occurrence IDs, distinct collection IDs, and distinct nonzero accepted taxon IDs separately. One occurrence represents a published identification at a collection. A collection can contain several records of the same taxon, and an accepted taxon can be at genus, family or another rank. Identifications without an accepted taxon ID remain searchable and do not enter the accepted-taxon count. The database reflects the literature entered to date and sampling effort varies.
 
 Choose a collection to read its occurrence records and source papers. Select “Whole focal formation” to search all its collections by identification or by an age that falls inside a recorded interval, including the bounds. Ages are the older and younger bounds assigned by the Paleobiology Database in millions of years before present. Overlap does not establish that two finds lived at the same moment. The environment filter requires identical, nonempty PBDB environment labels. “Marine indet.” and other broad labels retain their original meaning.
+
+## Nearby fossil search across Canada
+
+The [national search](https://coolcode.ca/fossilneighbours/nearby/) accepts any latitude, longitude and radius up to 20,020 km. Distance uses each collection’s published modern coordinates and a 6,371 km spherical Earth. Age filters include both geological bounds. Text matches collection names, formation, source region labels and fossil names. Fossil-name counts ordinarily use the accepted taxon name, falling back to the reported identification if no accepted name is available. A name can represent a family or genus as well as a species. The result count for a matched collection includes all of its occurrences. Spatial precision and database coverage vary. A coordinate in a scientific publication does not establish public access to a site.
+
+The source downloads include [all Canadian collections](https://paleobiodb.org/data1.2/colls/list.json?cc=CA&show=loc,strat&limit=all) and [all Canadian occurrences](https://paleobiodb.org/data1.2/occs/list.json?cc=CA&limit=all). Each national collection links to its PBDB record, with published source information and identifiers. The national harvest reconciles every occurrence against its collection’s reported count and writes a separate success date and coverage totals to `data/nearby-status.json`. The main tool loads the national index only on the nearby search page. Coordinates and filter text stay on the device.
+
+## Expand or customize
+
+Edit `web/nearby-places.json` to add a named starting point and a static results page under `records/nearby/<slug>/`. Set a unique slug, label, decimal latitude and longitude, and radius in kilometres. The default example is the first place listed. Run the offline build to regenerate the saved comparisons. To extend the separate formation-comparison mode, edit the formation/province pairs in `scripts/refresh.py`, refresh both data products, test, then push to main. The existing monthly collector updates both editions without keys.
 
 ## Fossil profiles
 

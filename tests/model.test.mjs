@@ -26,3 +26,13 @@ test("validated record links restore additional formations and peers found only 
   assert.equal(unrelated.collection,8);
   assert.equal(unrelated.peer,null);
 });
+
+import {findNearby} from '../web/nearby-model.mjs';
+test('arbitrary nearby coordinates, geological endpoints and accent folding',()=>{
+  const row={latitude:52,longitude:-110,id:42,name:'Custom',province:'Alberta',formation:'Québec sample',older:75,younger:65,fossils:[['Hadrosauridae',2]],count:2};
+  const settings={lat:52,lon:-110,radius:.5,query:'quebec hadrosaur'};
+  assert.equal(findNearby([row],{...settings,age:65}).length,1);
+  assert.equal(findNearby([row],{...settings,age:64}).length,0);
+  assert.equal(findNearby([row],{...settings,lat:53}).length,0);
+  assert.equal(findNearby([row],settings)[0].distance,0);
+});

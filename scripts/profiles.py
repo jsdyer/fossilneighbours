@@ -219,7 +219,11 @@ def publish_profiles(stage, data, index, tool):
         out.write_text(html, encoding="utf-8")
         ET.SubElement(ET.SubElement(sitemap, "url"), "loc").text = canonical
 
-    save("records/", edition.directory())
+    from nearby_pages import publish_nearby
+    ET.SubElement(ET.SubElement(sitemap, "url"), "loc").text = base
+    national_directory = publish_nearby(stage, base, sitemap)
+    title, description, directory = edition.directory()
+    save("records/", (title, description, national_directory + directory))
     for name, ids in edition.presets.items():
         save(formation_path(name), edition.formation(name,ids,"../../../"))
     for cid in sorted(edition.collections):

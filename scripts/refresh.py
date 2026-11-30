@@ -91,10 +91,13 @@ def make_snapshot():
 
 
 def main():
+    from nearby_source import collect, publish
+    national = collect()
     data = make_snapshot()
     digest = dict(retrieved=datetime.now(timezone.utc).date().isoformat(), count=len(data["occurrences"]), collections=len(data["collections"]), papers=len(data["references"]))
     out = ROOT / "web/data"
     out.mkdir(exist_ok=True)
+    print("National PBDB coverage", publish(national, out))
     raw = json.dumps(data, ensure_ascii=False, separators=(",", ":")).encode()
     (out / "records.json.gz").write_bytes(gzip.compress(raw, mtime=0))
     (out / "index.json").write_text(json.dumps(digest, indent=2) + "\n")
