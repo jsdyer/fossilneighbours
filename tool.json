@@ -1,7 +1,7 @@
 {
   "id": "fossilneighbours",
   "title": "Fossil Neighbours",
-  "description": "Pick a Canadian town or start with a dinosaur, an early reptile or a sea creature. See what people found, how old the rocks are and which other places have fossils from around the same time.",
+  "description": "Find T. rex, a woolly mammoth or a sabre-toothed cat in Canadian fossil collections. See what else turned up together, compare rock ages or search near a town.",
   "category": "places",
   "tags": [
     "paleontology",
@@ -14,7 +14,15 @@
     "Albertosaurus",
     "Hylonomus",
     "Traskasaura",
-    "Drumheller"
+    "Drumheller",
+    "T. rex",
+    "Tyrannosaurus",
+    "Triceratops",
+    "mammoth",
+    "sabre-toothed cat",
+    "dire wolf",
+    "Tiktaalik",
+    "giant beaver"
   ],
   "icon": "layers",
   "url": "/fossilneighbours/",

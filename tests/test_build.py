@@ -54,7 +54,7 @@ class BuildTests(unittest.TestCase):
         out = self.root / "dist"
         sitemap = ET.parse(out / "sitemap.xml")
         paths = [row.text.removeprefix("https://coolcode.ca/fossilneighbours/") for row in sitemap.findall(".//{*}loc")]
-        self.assertEqual(len(paths), len(data["collections"]) + len(data["presets"]) + 3 + len(json.loads((out/"nearby-places.json").read_text())))
+        self.assertEqual(len(paths), len(data["collections"]) + len(data["presets"]) + 4 + len(json.loads((ROOT/"scripts/famous.json").read_text())) + len(json.loads((out/"nearby-places.json").read_text())))
         self.assertEqual(set(paths), {"", "nearby/"} | {p.parent.relative_to(out).as_posix()+"/" for p in (out/"records").rglob("index.html")})
         for path in paths:
             content = (out / path / "index.html").read_text()
@@ -77,6 +77,28 @@ class BuildTests(unittest.TestCase):
         places.write_text(json.dumps([p for p in json.loads(places.read_text()) if p["slug"]!="drumheller"]))
         build(self.root)
         self.assertNotIn("fossil=Albertosaurus#matches",(self.root / "dist/index.html").read_text())
+
+    def test_famous_collections_and_names(self):
+        from famous import matches, when
+        self.assertTrue(matches('Triceratops horridus', 'Triceratops'))
+        self.assertFalse(matches('Triceratopsini', 'Triceratops'))
+        self.assertFalse(matches('Mammuthus', 'Mammuthus primigenius'))
+        self.assertEqual(when(dict(older=.129,younger=.0117)), '129,000–11,700 years ago')
+        build(self.root)
+        gallery = self.root / 'dist/records/famous'
+        for item in json.loads((ROOT/'scripts/famous.json').read_text()):
+            page = (gallery/item['slug']/'index.html').read_text()
+            self.assertIn('id="collection-'+str(item['site'])+'"', page)
+            self.assertIn(item['url'], page)
+            self.assertIn(item['taxon'], page)
+        sea = (gallery/'anomalocaris/index.html').read_text()
+        self.assertNotIn('Brithish Columbia', sea)
+        scotty = (gallery/'t-rex/index.html').read_text()
+        self.assertIn('href="../triceratops/"', scotty)
+        self.assertIn('Freshwater mussels', scotty)
+        mammoth = (gallery/'woolly-mammoth/index.html').read_text()
+        self.assertIn('href="../giant-beaver/"', mammoth)
+        self.assertIn('href="../mastodon/"', mammoth)
 
     def test_url_matches_tool_id(self):
         self.edit(url="/different/")

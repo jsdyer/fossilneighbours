@@ -1,0 +1,80 @@
+[
+  {
+    "slug": "t-rex", "name": "T. rex", "taxon": "Tyrannosaurus rex", "site": 54105,
+    "hook": "What else turned up at Scotty’s site?",
+    "story": "Scotty is the nickname of a particular T. rex from near Eastend, Saskatchewan. The Royal Saskatchewan Museum puts its weight in life at about 8.9 tonnes. The collection named for Scotty also lists Triceratops, plants and freshwater mussels. You can follow the horned dinosaur below to see where else it turned up.",
+    "source": "Royal Saskatchewan Museum · Meet Scotty", "url": "https://royalsaskmuseum.ca/visit/exhibits/scotty-the-trex"
+  },
+  {
+    "slug": "sabre-toothed-cat", "name": "Sabre-toothed cat", "taxon": "Smilodon fatalis", "site": 232472,
+    "hook": "Which bone gave away a sabre-toothed cat in Medicine Hat?",
+    "story": "You might guess a fang. Researchers identified Canada’s first published Smilodon find from part of a thick bone in the front paw. The Medicine Hat collection also lists a dire wolf. Open the collection to see the other big cats reported there.",
+    "source": "Royal Ontario Museum · The Medicine Hat paw bone", "url": "https://www.rom.on.ca/news-releases/sabre-toothed-cat-hat-fossil-famous-ice-age-cat-found-medicine-hat-alberta"
+  },
+  {
+    "slug": "woolly-mammoth", "name": "Woolly mammoth", "taxon": "Mammuthus primigenius", "site": 20626,
+    "hook": "Could you tell a mammoth from a mastodon by one tooth?",
+    "story": "Look at the chewing surface. Parallel ridges of hard enamel gave a mammoth a broad surface for grinding grass. A mastodon molar has rows of raised bumps. One Old Crow River collection in Yukon lists both animals and a giant beaver.",
+    "source": "Yukon Beringia Interpretive Centre · Mammoth teeth", "url": "https://www.beringia.com/exhibit/ice-age-animals/woolly-mammoth"
+  },
+  {
+    "slug": "triceratops", "name": "Triceratops", "taxon": "Triceratops", "site": 54105,
+    "hook": "Did anyone find the three-horned dinosaur in Canada?",
+    "story": "Yes. Look for the skull with a broad frill, two horns above the eyes and another over the nose. One Saskatchewan collection lists both Triceratops and T. rex. The shared record alone cannot tell us whether these particular animals ever met.",
+    "source": "Canadian Museum of Nature · A Triceratops skull", "url": "https://nature.ca/en/triceratops-skull/"
+  },
+  {
+    "slug": "giant-beaver", "name": "Giant beaver", "taxon": "Castoroides ohioensis", "site": 20626,
+    "hook": "Did giant beavers build giant dams?",
+    "story": "We have their enormous front teeth. Direct evidence for dam building is much harder to find. The chemistry of their teeth points to a diet rich in water plants. Look for Castor canadensis alongside Castoroides in the Old Crow list. The first name belongs to the familiar North American beaver.",
+    "source": "Yukon Beringia Interpretive Centre · What giant beavers ate", "url": "https://www.beringia.com/exhibit/ice-age-animals/giant-beaver"
+  },
+  {
+    "slug": "tiktaalik", "name": "Tiktaalik", "taxon": "Tiktaalik roseae", "site": 59674,
+    "hook": "How can a fish have something like a wrist?",
+    "story": "Inside its front fins, Tiktaalik had joints that could bend and help support its body against a surface. The arrangement of the bones helps researchers trace how limbs evolved. One of the Canadian records comes from Bird Fiord in Nunavut.",
+    "source": "Nature · The bones of the front fin", "url": "https://pubmed.ncbi.nlm.nih.gov/16598250/"
+  },
+  {
+    "slug": "dire-wolf", "name": "Dire wolf", "taxon": "Aenocyon dirus", "site": 232472,
+    "hook": "Were dire wolves real?",
+    "story": "Yes. The Medicine Hat collection in Alberta includes a record under the name Aenocyon dirus. Researchers have even recovered ancient DNA from dire wolf remains to study how these animals were related to living wolves. The genetics paper describes its own sample of fossils.",
+    "source": "Nature · Ancient DNA from dire wolves", "url": "https://www.nature.com/articles/s41586-020-03082-x"
+  },
+  {
+    "slug": "mastodon", "name": "American mastodon", "taxon": "Mammut americanum", "site": 20583,
+    "hook": "Did mastodons reach Cape Breton?",
+    "story": "A Nova Scotia collection lists an American mastodon on Cape Breton Island. Follow the records west and north to find the same species in Yukon. The bumps on a mastodon’s molars helped it chew twigs and other woody food.",
+    "source": "Yukon Beringia Interpretive Centre · Mastodon teeth", "url": "https://beringia.com/exhibit/ice-age-animals/american-mastodon"
+  },
+  {
+    "slug": "ankylosaurus", "name": "Ankylosaurus", "taxon": "Ankylosaurus magniventris", "site": 45876,
+    "hook": "Which armoured dinosaur carried a club?",
+    "story": "Ankylosaurus had bony armour in its skin and a heavy club at the end of its tail. Look at the Alberta collection near Tolman Ferry. It lists both the species and a broader family name, Ankylosauridae. A family identification alone would be too broad to include here.",
+    "source": "Natural History Museum · Ankylosaurus", "url": "https://www.nhm.ac.uk/discover/dino-directory/Ankylosaurus.html"
+  },
+  {
+    "slug": "borealopelta", "name": "Borealopelta", "taxon": "Borealopelta markmitchelli", "site": 194481,
+    "hook": "How do we know what this dinosaur ate for its last meal?",
+    "story": "An armoured dinosaur from an Alberta oil sands mine preserved plant fragments inside its body. Researchers identified ferns in its stomach contents. The collection also lists many plant fossils. Finding a plant in the same deposit would be much weaker evidence of a meal.",
+    "source": "Royal Tyrrell Museum · Fossil stomach contents", "url": "https://www.tyrrellmuseum.com/sites/default/files/media/RTMP_FossilsInFocus-FactSheet-2021-2022.pdf#page=3"
+  },
+  {
+    "slug": "parasaurolophus", "name": "Parasaurolophus", "taxon": "Parasaurolophus", "site": 46333,
+    "hook": "Could that long crest have made a sound?",
+    "story": "Air passages run through the crest of this duck-billed dinosaur. Scientists can model how sound might have resonated inside it. The exact call is still a mystery. The Alberta records include the species Parasaurolophus walkeri.",
+    "source": "Royal Ontario Museum · The crest of Parasaurolophus", "url": "https://www.rom.on.ca/learn/resources/romkids-show-one-parasaurolophus"
+  },
+  {
+    "slug": "dimetrodon", "name": "Dimetrodon", "taxon": "Dimetrodon borealis", "site": 48897,
+    "hook": "What turned up in a well on Prince Edward Island?",
+    "story": "The famous sail-backed animal lived before the dinosaurs. The Island fossil preserves part of a snout with teeth. Researchers studied features of the teeth to work out where this fragment belonged. Older accounts use the name Bathygnathus borealis.",
+    "source": "Canadian Journal of Earth Sciences · Re-examining the Island fossil", "url": "https://doi.org/10.1139/cjes-2015-0100"
+  },
+  {
+    "slug": "anomalocaris", "name": "Anomalocaris", "taxon": "Anomalocaris canadensis", "site": 121962,
+    "hook": "Why did scientists mistake pieces of one animal for several creatures?",
+    "story": "The curved front appendages looked like shrimp and the circular mouth looked like a jellyfish when found separately. More complete fossils helped put the pieces together. Open the Walcott Quarry collection to see other names from the Burgess Shale in British Columbia.",
+    "source": "Royal Ontario Museum · Reconstructing Anomalocaris", "url": "https://burgess-shale.rom.on.ca/fossils/anomalocaris-canadensis/"
+  }
+]

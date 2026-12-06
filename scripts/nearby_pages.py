@@ -73,6 +73,9 @@ def publish_nearby(stage, base, sitemap):
         file.write_text(content)
         ET.SubElement(ET.SubElement(sitemap, "url"), "loc").text = canonical
 
+    from famous import publish
+    featured = publish(stage, rows, save)
+    tour = '<p>'+link('../records/famous/', 'Famous Canadian fossils · T. rex, mammoths and more')+'</p>'
     for place in places:
         matches = nearby(rows, place)
         if not matches:
@@ -121,7 +124,7 @@ def publish_nearby(stage, base, sitemap):
         "nearby/",
         "What fossils turned up near you?",
         "Choose a town or enter coordinates. The search starts with the area around your chosen point. Change the distance or try a name such as Albertosaurus.",
-        body,
+        tour + body,
         '<script type="module" src="../nearby.mjs?v=2"></script>',
     )
-    return "<h2>Nearby fossil collections</h2>" + directory
+    return tour + "<h2>Nearby fossil collections</h2>" + directory, featured

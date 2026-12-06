@@ -230,7 +230,7 @@ def publish_profiles(stage, data, index, tool):
 
     from nearby_pages import publish_nearby, nearby
     ET.SubElement(ET.SubElement(sitemap, "url"), "loc").text = base
-    national_directory = publish_nearby(stage, base, sitemap)
+    national_directory, featured = publish_nearby(stage, base, sitemap)
     title, description, directory = edition.directory()
     save("records/", (title, description, national_directory + directory))
     for name, ids in edition.presets.items():
@@ -276,4 +276,6 @@ def publish_profiles(stage, data, index, tool):
     return (f'<div class="starters">{"".join(cards)}</div><h2>What turned up near a town?</h2>'
             f'<div class="chips">{locations}{link("./nearby/","Choose your own location →")}</div>'
             f'<p class="example-name">{invitation}</p>'
-            f'<p>{e(context)}</p><p>{link("./records/","Browse all fossil profiles")}{example_query}</p>')
+            f'<p>{e(context)}</p><p>{link("./records/","Browse all fossil profiles")}{example_query}</p>'
+            f'<h2 id="famous">Familiar fossils in Canada</h2>{featured}'
+            f'<p>{link("./records/famous/", "Explore all featured fossils →")}</p>')

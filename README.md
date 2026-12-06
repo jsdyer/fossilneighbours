@@ -3,8 +3,15 @@
 [Explore the fossil collections](https://coolcode.ca/fossilneighbours/)
 
 <!-- coolcode:guide -->
-Start with an early reptile at Coal Mine Point, a long-necked marine reptile from the Puntledge River or a dinosaur near Drumheller. Pick a town to browse nearby finds, or choose your own coordinates. The time strips compare the ages of the Joggins and Haslam rocks. Open any find’s original name and source to see how researchers identified it.
+Start at Scotty’s T. rex site in Saskatchewan and follow Triceratops to other Canadian collections. In Yukon, look for the woolly mammoth, mastodon and giant beaver in one Old Crow River collection. Pick a town to search nearby finds or compare the ages of the Joggins and Haslam rocks.
 <!-- /coolcode:guide -->
+
+## Familiar fossils
+
+[Explore the 13 featured fossils](https://coolcode.ca/fossilneighbours/records/famous/). Each page opens with a question and a source for the story. Follow a second featured fossil from any shared collection, expand its other names or check the original PBDB data. The gallery and all of its records work without JavaScript. Its regional totals combine the source spelling “Brithish Columbia” with British Columbia. The linked source keeps the original spelling.
+
+Edit `scripts/famous.json` to add a story, source, taxon and featured PBDB collection ID. The offline build matches the national index by full species name, or genus alone and names beginning with that genus followed by a space. Counts describe distinct matching collections in this edition. The named starting collection appears first. A missing starting match stops the build for editorial review. Recheck descriptions and shared names after changes in source identifications. Keep the first three entries aligned with the homepage introduction. The original town and formation searches remain separate.
+
 
 ## Starting with a fossil
 
