@@ -1,6 +1,7 @@
 """Publish the source-linked pages for one saved PBDB edition."""
 from collections import Counter, defaultdict
 from html import escape
+import json
 import re
 from urllib.parse import urlencode
 from xml.etree import ElementTree as ET
@@ -39,6 +40,7 @@ def count(n, singular, plural=None):
 
 class Edition:
     def __init__(self, data):
+        self.labels = {}
         self.rows = defaultdict(list)
         self.collections = {c["id"]: c for c in data["collections"]}
         self.refs = data["references"]
@@ -147,10 +149,17 @@ class Edition:
         desc = (f"{c['name']} (PBDB {cid}), {place}. The collection spans {bounds} and has "
                 f"{count(len(rows),'occurrence record')} with {count(len(self.taxa[cid]),'accepted taxon','accepted taxa')} in this PBDB edition.")
         profile = link(root + "?" + urlencode(self.selection(cid)) + "#record-heading", "Explore this collection’s occurrence records")
-        summary = f"{place} · {bounds}. The snapshot includes {count(len(rows),'occurrence record')} with {count(len(self.taxa[cid]),'accepted taxon','accepted taxa')}."
+        years = bounds.removesuffix(" Ma")
+        summary = f"{place} · {years} million years ago. Researchers reported {count(len(rows),'fossil record')} here."
         body = [f'<p class="profile-intro">{e(summary)}</p><p>{profile}</p>']
+        descriptions = list(dict.fromkeys(self.labels.get(r["accepted"]) or self.labels.get(r["accepted"].split(" ")[0]) for r in rows))
+        examples = [label for label in descriptions if label][:5]
+        if examples:
+            body.append("<p>Examples here include " + e(", ".join(label.lower() for label in examples)) + ".</p>")
         detail = " · ".join([c["interval"],f"Environment: {c['env'] or 'unrecorded'}", f"PBDB {cid}"])
         body.append(f"<p>{e(detail)}. "+link(pbdb("colls",cid),"PBDB collection record")+".</p>")
+        body.append("<p>"+e(count(len(self.taxa[cid]),"accepted taxon","accepted taxa"))+
+                    " in the database. This counts distinct groups with an identifier, from species to broader groups.</p>")
         if cid in self.focal:
             name = self.focal[cid]
             body.append("<p>"+link(root+formation_path(name), f"All {name} Formation collections")+"</p>")
@@ -162,7 +171,7 @@ class Edition:
         body.append('<p class="profile-jumps">' + " · ".join(jumps) + "</p>")
         body.append('<h2 id="fossils">Reported fossils and accepted names</h2>')
         if rows:
-            body.append("<p>The reported identification and the current accepted PBDB name may differ. Each line links to an occurrence and its cited source.</p><ul class='occurrences'>")
+            body.append("<p>Each line describes one published identification. The first name is what the researcher reported. The Paleobiology Database (PBDB) may now use a different name. Several lines can describe the same kind of fossil.</p><ul class='occurrences'>")
             for row in rows:
                 accepted = link(pbdb("taxa",row["taxon"]),row["accepted"]) if row["taxon"] else "Accepted taxon ID unrecorded"
                 rank = " ("+e(row["rank"])+")" if row["rank"] else ""
@@ -180,8 +189,7 @@ class Edition:
         return title,desc,"".join(body)
 
     def directory(self):
-        desc = (f"Browse {count(len(self.presets),'focal formation')} and {count(len(self.collections),'Canadian fossil collection')} "
-                "from the Paleobiology Database, including selected collections with overlapping age intervals.")
+        desc = "Pick a town to explore nearby finds, or choose a formation (a named group of rock layers) to follow fossils of a similar age across Canada."
         body=[f'<p class="profile-intro">{e(desc)}</p><h2>Start with a formation</h2><ul>']
         for name,ids in self.presets.items():
             body.append("<li>"+link("../"+formation_path(name), name+" Formation")+" · "+count(len(ids),"focal collection")+"</li>")
@@ -195,6 +203,7 @@ class Edition:
 
 def publish_profiles(stage, data, index, tool):
     edition = Edition(data)
+    edition.labels = json.loads((stage/"plain-names.json").read_text())
     if index["collections"] != len(edition.collections) or index["count"] != len(data["occurrences"]) or index["papers"] != len(edition.refs):
         raise ValueError("PBDB index and occurrence archive counts differ")
     base = "https://coolcode.ca" + tool["url"]
@@ -219,7 +228,7 @@ def publish_profiles(stage, data, index, tool):
         out.write_text(html, encoding="utf-8")
         ET.SubElement(ET.SubElement(sitemap, "url"), "loc").text = canonical
 
-    from nearby_pages import publish_nearby
+    from nearby_pages import publish_nearby, nearby
     ET.SubElement(ET.SubElement(sitemap, "url"), "loc").text = base
     national_directory = publish_nearby(stage, base, sitemap)
     title, description, directory = edition.directory()
@@ -236,9 +245,35 @@ def publish_profiles(stage, data, index, tool):
     name = "Coal Mine Point" if c["name"].startswith("Coal Mine Point") else c["name"]
     invitation = link("./"+collection_path(example),f"Explore the fossils at {name}")
     years = age(c["old"],c["young"]).removesuffix(" Ma")
-    context = f"{count(len(edition.rows[example]),'occurrence record')} · {years} million years ago · {edition.focal[example]} Formation"
+    context = f"{count(len(edition.rows[example]),'published identification')} · {years} million years ago · {edition.focal[example]} Formation"
     example_query = ""
     if any("hylonomus" in (r["name"]+" "+r["accepted"]).casefold() for r in edition.rows[example]):
         params = {**edition.selection(example), "identification": "Hylonomus"}
         example_query = " · "+link("?"+urlencode(params)+"#record-heading","Find Hylonomus in this collection")
-    return f'<p class="example-name">{invitation}</p><p>{e(context)}</p><p>{link("./records/","Browse all fossil profiles")}{example_query}</p>'
+    cards = []
+    for fossil in ("Hylonomus lyelli", "Traskasaura"):
+        cid = next((cid for cid in edition.focal if any(
+            row["accepted"] == fossil or row["accepted"].startswith(fossil+" ")
+            for row in edition.rows[cid])), None)
+        if cid is None:
+            continue
+        site = edition.collections[cid]
+        query = urlencode({**edition.selection(cid), "identification": fossil})
+        when = age(site["old"],site["young"]).removesuffix(" Ma")
+        cards.append(f'<a href="?{e(query)}#record-heading"><strong>{e(edition.labels[fossil])} →</strong>'
+                     f'<span>{e(site["province"])} · Rocks dated {e(when)} million years ago</span><em>{e(fossil)}</em></a>')
+    places = json.loads((stage/"nearby-places.json").read_text())
+    drum = next((p for p in places if p["slug"]=="drumheller"),None)
+    if drum:
+        national = json.loads((stage/"data/nearby.json").read_text())
+        hits = [row for _,row in nearby(national,drum)
+                if any("albertosaurus" in label.casefold() for label,_ in row["fossils"])]
+        if hits:
+            years = age(max(r["older"] for r in hits),min(r["younger"] for r in hits)).removesuffix(" Ma")
+            cards.append('<a href="./nearby/?place=drumheller&amp;fossil=Albertosaurus#matches">'
+                         f'<strong>A meat-eating dinosaur →</strong><span>Near Drumheller · Rocks dated {e(years)} million years ago</span><em>Albertosaurus</em></a>')
+    locations = " ".join(link("./nearby/?"+urlencode(dict(place=p["slug"])),p["name"].split(",")[0]) for p in places)
+    return (f'<div class="starters">{"".join(cards)}</div><h2>What turned up near a town?</h2>'
+            f'<div class="chips">{locations}{link("./nearby/","Choose your own location →")}</div>'
+            f'<p class="example-name">{invitation}</p>'
+            f'<p>{e(context)}</p><p>{link("./records/","Browse all fossil profiles")}{example_query}</p>')

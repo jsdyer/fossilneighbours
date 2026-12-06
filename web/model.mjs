@@ -1,8 +1,24 @@
-export function matching(records, collectionIds, term = "") {
+export function plainName(name, labels) {
+  return labels[name] || labels[name.split(" ")[0]] || "";
+}
+
+export function years(row) {
+  return age(row).replace(" Ma", " million years ago");
+}
+
+export function spans(data) {
+  const byId = new Map(data.collections.map(c=>[c.id,c]));
+  return Object.entries(data.presets).map(([name,ids])=>{
+    const sites=ids.map(id=>byId.get(id));
+    return {name,province:sites[0].province,old:Math.max(...sites.map(c=>c.old)),young:Math.min(...sites.map(c=>c.young))};
+  }).sort((a,b)=>b.old-a.old);
+}
+
+export function matching(records, collectionIds, term = "", labels = {}) {
   const ids = new Set(collectionIds);
   const query = term.toLowerCase().trim();
   return records.filter(row => ids.has(row.col) &&
-    (row.name.toLowerCase().includes(query) || row.accepted.toLowerCase().includes(query)));
+    (row.name.toLowerCase().includes(query) || row.accepted.toLowerCase().includes(query) || plainName(row.accepted,labels).toLowerCase().includes(query)));
 }
 
 export function summarize(records, collectionIds) {

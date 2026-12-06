@@ -67,6 +67,17 @@ class BuildTests(unittest.TestCase):
         self.assertIn("Overlap ",profile)
         self.assertIn("PBDB collection record",profile)
 
+    def test_starters_follow_the_saved_edition(self):
+        build(self.root)
+        page = (self.root / "dist/index.html").read_text()
+        self.assertIn("identification=Traskasaura#record-heading",page)
+        self.assertIn("fossil=Albertosaurus#matches",page)
+        self.assertIn("million years ago",page)
+        places = self.root / "web/nearby-places.json"
+        places.write_text(json.dumps([p for p in json.loads(places.read_text()) if p["slug"]!="drumheller"]))
+        build(self.root)
+        self.assertNotIn("fossil=Albertosaurus#matches",(self.root / "dist/index.html").read_text())
+
     def test_url_matches_tool_id(self):
         self.edit(url="/different/")
         with self.assertRaises(ValueError): metadata(self.root)

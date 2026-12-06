@@ -3,14 +3,22 @@
 [Explore the fossil collections](https://coolcode.ca/fossilneighbours/)
 
 <!-- coolcode:guide -->
-Search a radius around your own coordinates or start with the saved Drumheller and Ottawa comparisons. Open the Coal Mine Point fossil profile to see the original identifications and accepted names. Follow a collection with overlapping age bounds or with matching accepted PBDB taxon IDs. Switch to Haslam on Vancouver Island to compare its much younger collections with Canadian collections whose age ranges overlap.
+Start with an early reptile at Coal Mine Point, a long-necked marine reptile from the Puntledge River or a dinosaur near Drumheller. Pick a town to browse nearby finds, or choose your own coordinates. The time strips compare the ages of the Joggins and Haslam rocks. Open any find’s original name and source to see how researchers identified it.
 <!-- /coolcode:guide -->
+
+## Starting with a fossil
+
+Try [Hylonomus lyelli](https://coolcode.ca/fossilneighbours/?formation=Joggins&collection=28069&identification=Hylonomus+lyelli#record-heading), [Traskasaura](https://coolcode.ca/fossilneighbours/?formation=Haslam&collection=27722&identification=Traskasaura#record-heading) or [Albertosaurus near Drumheller](https://coolcode.ca/fossilneighbours/nearby/?place=drumheller&fossil=Albertosaurus#matches). These links preselect records. The interactive searches stay on your device. The national page reads optional `place` and `fossil` parameters. It never writes coordinates into the URL.
+
+The everyday labels in `web/plain-names.json` are short editorial descriptions for selected scientific names. They supplement both searches and the collection profiles. An exact match takes priority over the first word of the accepted name. A broad search such as “dinosaur” can miss records without a label. Retain the scientific terms for precise searches. To extend the list, check the identification and published source, add the full name or genus and a short description, then rebuild and check the search. See the [Nova Scotia account of Hylonomus](https://novascotia.ca/NATR/MEB/DATA/pubs/mu/muv19n3.pdf#page=3), [Courtenay Museum on Traskasaura](https://www.courtenaymuseum.ca/traskasaura-a-brand-new-genus-and-species/) and [Royal Tyrrell Museum on Albertosaurus](https://www.tyrrellmuseum.com/sites/default/files/media/RTMP_LearningLounge_FactSheet2019.pdf#page=2).
+
+The two rock comparison starters follow the matching accepted names in each edition. The national starter uses the configured Drumheller radius. The time strips span the oldest and youngest reported bounds in each formation, including possible gaps. All use the same scale ending today, with a five-pixel minimum mark for legibility. Overlap only establishes a possible overlap in age. Up to six comparison collections appear for each filter. The original collection names, environment labels, references and identifiers remain available in the source details and profiles.
 
 ## Reading the records
 
 The formation view counts PBDB occurrence IDs, distinct collection IDs, and distinct nonzero accepted taxon IDs separately. One occurrence represents a published identification at a collection. A collection can contain several records of the same taxon, and an accepted taxon can be at genus, family or another rank. Identifications without an accepted taxon ID remain searchable and do not enter the accepted-taxon count. The database reflects the literature entered to date and sampling effort varies.
 
-Choose a collection to read its occurrence records and source papers. Select “Whole focal formation” to search all its collections by identification or by an age that falls inside a recorded interval, including the bounds. Ages are the older and younger bounds assigned by the Paleobiology Database in millions of years before present. Overlap does not establish that two finds lived at the same moment. The environment filter requires identical, nonempty PBDB environment labels. “Marine indet.” and other broad labels retain their original meaning.
+Choose a collection to read its occurrence records and source papers. Select “All collections in the starting formation” to search all its collections by identification or by an age that falls inside a recorded interval, including the bounds. Ages are the older and younger bounds assigned by the Paleobiology Database in millions of years before present. Overlap does not establish that two finds lived at the same moment. The environment filter requires identical, nonempty PBDB environment labels. “Marine indet.” and other broad labels retain their original meaning.
 
 ## Nearby fossil search across Canada
 

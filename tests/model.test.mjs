@@ -36,3 +36,19 @@ test('arbitrary nearby coordinates, geological endpoints and accent folding',()=
   assert.equal(findNearby([row],{...settings,lat:53}).length,0);
   assert.equal(findNearby([row],settings)[0].distance,0);
 });
+
+import {plainName,spans,years} from "../web/model.mjs";
+test("everyday descriptions supplement scientific searches and prefer exact names",()=>{
+  const labels={Hylonomus:"An early reptile","Hylonomus lyelli":"Specific description"};
+  assert.equal(plainName("Hylonomus lyelli",labels),"Specific description");
+  assert.equal(plainName("Unknown",labels),"");
+  assert.equal(matching(samples,[7],"reptile",labels).length,2);
+  const row={latitude:52,longitude:-110,older:12,younger:10,fossils:[["Hylonomus",1]]};
+  assert.equal(findNearby([row],{lat:52,lon:-110,radius:1,query:"early reptile",labels}).length,1);
+});
+test("formation strips span the outer bounds in oldest-first order",()=>{
+  const ranges=spans({presets:{A:[1],B:[2,3]},collections:[
+    {id:1,old:8,young:7},{id:2,old:40,young:30},{id:3,old:33,young:20}]});
+  assert.deepEqual(ranges.map(r=>r.name),["B","A"]);
+  assert.equal(years(ranges[0]),"40–20 million years ago");
+});

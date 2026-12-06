@@ -1,7 +1,7 @@
 {
   "id": "fossilneighbours",
   "title": "Fossil Neighbours",
-  "description": "Find Canadian fossil collections within a radius, explore recorded fossil names and ages, or compare Joggins and Haslam with other formations.",
+  "description": "Pick a Canadian town or start with a dinosaur, an early reptile or a sea creature. See what people found, how old the rocks are and which other places have fossils from around the same time.",
   "category": "places",
   "tags": [
     "paleontology",
@@ -9,7 +9,12 @@
     "Joggins",
     "Haslam",
     "fossils",
-    "geology"
+    "geology",
+    "dinosaurs",
+    "Albertosaurus",
+    "Hylonomus",
+    "Traskasaura",
+    "Drumheller"
   ],
   "icon": "layers",
   "url": "/fossilneighbours/",

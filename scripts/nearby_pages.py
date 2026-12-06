@@ -106,20 +106,22 @@ def publish_nearby(stage, base, sitemap):
         f'<option value="{e(p["slug"])}">{e(p["name"])}</option>' for p in places
     )
     form = f"""<form id="near-search"><label>Starting point<select id="n-place">{opts}<option value="">Custom coordinates</option></select></label>
-<label>Latitude<input id="n-lat" type="number" min="-90" max="90" step="any" required value="{default['latitude']}"></label>
-<label>Longitude<input id="n-lon" type="number" min="-180" max="180" step="any" required value="{default['longitude']}"></label>
+<details id="n-coordinates"><summary>Use your own coordinates</summary><label>Latitude<input id="n-lat" type="number" min="-90" max="90" step="any" required value="{default['latitude']}"></label>
+<label>Longitude<input id="n-lon" type="number" min="-180" max="180" step="any" required value="{default['longitude']}"></label></details>
 <label>Radius (km)<input id="n-radius" type="number" min="0.1" max="20020" step="any" required value="{default['radius']}"></label>
-<label>Collection, formation or fossil name<input type="search" id="n-query" placeholder="Try Albertosaurus"></label>
-<label>Age (Ma)<input id="n-age" type="number" min="0" step="any" placeholder="Any age"></label><label>Sort by<select id="n-sort"><option value="distance">Nearest</option><option value="oldest">Oldest age bound</option><option value="youngest">Youngest age bound</option></select></label>
+<label>Place, fossil or rock layer<input type="search" id="n-query" placeholder="Try Albertosaurus"></label>
+<label>Millions of years ago<input id="n-age" type="number" min="0" step="any" placeholder="Any age"></label><label>Sort by<select id="n-sort"><option value="distance">Nearest</option><option value="oldest">Oldest age bound</option><option value="youngest">Youngest age bound</option></select></label>
 <button type="submit">Find fossil collections</button></form>"""
-    body = f"""<p>{status["collections"]:,} Canadian collections · {status["occurrences"]:,} occurrence records · retrieved {e(status["retrieved"])}. Coordinates and filters are processed on your device.</p>
-{form}<p id="n-status" role="status">Nearest collections to {e(default["name"])}.</p><div id="n-results">{source_table(nearby(rows,default)[:5])}</div><div class="nearby-buttons"><button type="button" id="n-prev" disabled>Previous</button><button type="button" id="n-next" disabled>Next</button></div>
+    body = f"""{form}<section id="matches"><h2>What turned up nearby?</h2>
+<p id="n-story"></p><p>Open a name to see all the fossils reported together. A published location does not imply public access.</p>
+<div id="n-picks" class="chips"></div><p id="n-status" role="status">Nearest collections to {e(default["name"])}.</p><div id="n-results">{source_table(nearby(rows,default)[:5])}</div><div class="nearby-buttons"><button type="button" id="n-prev" disabled>Previous</button><button type="button" id="n-next" disabled>Next</button></div></section>
+<p>{status["collections"]:,} Canadian collections · {status["occurrences"]:,} published identifications · retrieved {e(status["retrieved"])}. Coordinates and filters stay on your device. We added everyday descriptions for selected fossils. Searches also match scientific names.</p>
 <h2>Fossil collections by place</h2>{directory}"""
     save(
         "nearby/",
-        "Find Canadian fossil collections near a location",
-        "Search a radius around any coordinates for fossil collections, their recorded age ranges and the fossil names identified there.",
+        "What fossils turned up near you?",
+        "Choose a town or enter coordinates. The search starts with the area around your chosen point. Change the distance or try a name such as Albertosaurus.",
         body,
-        '<script type="module" src="../nearby.mjs"></script>',
+        '<script type="module" src="../nearby.mjs?v=2"></script>',
     )
     return "<h2>Nearby fossil collections</h2>" + directory

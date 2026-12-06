@@ -1,3 +1,4 @@
+import {plainName} from "./model.mjs?v=2";
 const rad = (n) => (n * Math.PI) / 180;
 export function kilometres(lat, lon, r) {
   const a =
@@ -11,7 +12,7 @@ const fold = (s) =>
   String(s).normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
 export function findNearby(
   rows,
-  { lat, lon, radius, query = "", age = null, sort = "distance" },
+  { lat, lon, radius, query = "", age = null, sort = "distance", labels = {} },
 ) {
   const terms = fold(query).split(/\s+/).filter(Boolean);
   const out = [];
@@ -21,7 +22,7 @@ export function findNearby(
     if (distance > radius) continue;
     if (terms.length) {
       const words = fold(
-        [r.name, r.province, r.formation, ...r.fossils.map((v) => v[0])].join(
+        [r.name, r.province, r.formation, ...r.fossils.map(([name]) => name+" "+plainName(name,labels))].join(
           " ",
         ),
       );

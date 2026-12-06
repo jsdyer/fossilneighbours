@@ -1,12 +1,44 @@
-<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canadian fossil collections near you and formation comparisons · CoolCode</title><meta name="description" content="{{DESCRIPTION}}"><link rel="stylesheet" href="./style.css"><script type="module" src="./app.mjs"></script><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
-<link rel="canonical" href="https://coolcode.ca/fossilneighbours/">
-</head>
+<!doctype html>
+<html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What fossils have people found in Canada? · Fossil Neighbours</title>
+<meta name="description" content="{{DESCRIPTION}}"><link rel="stylesheet" href="./style.css">
+<script type="module" src="./app.mjs?v=2"></script><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
+<link rel="canonical" href="https://coolcode.ca/fossilneighbours/"></head>
 <body data-tool="{{TOOL_ID}}"><a class="skip" href="#main">Skip to collections</a>
-<header><nav><a href="https://coolcode.ca/">← CoolCode</a><a href="{{SOURCE_URL}}">Project &amp; methods</a></nav><div class="hero"><h1>{{TITLE}}</h1><p>{{DESCRIPTION}}</p></div></header>
-<main id="main"><section class="welcome" aria-label="Start with a fossil collection">{{EXAMPLE}}<p><a href="./nearby/">Search Canadian fossil collections by location, radius and age</a></p></section><noscript><p>Read the linked collection and formation profiles for ages, fossil identifications and source papers.</p></noscript><p id="load-status" role="status"></p><div id="explorer" hidden><div class="controls"><label>Formation<select id="formation"><option>Joggins</option><option>Haslam</option></select></label><label>Focal collection<select id="collection"></select></label></div>
-<section aria-labelledby="formation-title"><p class="location" id="province"></p><h2 id="formation-title">Formation record</h2><p id="totals" class="totals" aria-live="polite">Choose a collection to compare its fossils and age neighbours.</p></section>
-<article class="focus"><h3 id="focus-name"></h3><p id="focus-context"></p><div id="focus-ref"></div><p id="focal-profile"></p></article>
-<section aria-labelledby="peers-heading"><div class="section-head"><div><h2 id="peers-heading">Compare age neighbours</h2><p>Collections elsewhere in Canada with overlapping age bounds. Choose one to read its fossil record.</p></div><button id="return" hidden>Show focal collection</button></div>
-<label class="toggle"><input type="checkbox" id="environment"> Match the recorded environment</label><div id="peers" class="peers"></div></section>
-<section aria-labelledby="record-heading"><div class="section-head"><div><h2 id="record-heading">Occurrence records</h2><p id="examining"></p><p id="active-profile"></p></div></div><div class="filter-row"><label>Search within<select id="scope"><option value="collection">Selected collection</option><option value="formation">Whole focal formation</option></select></label><label>Identification<input type="search" id="search" placeholder="e.g. Hylonomus"></label><label>Age in Ma<input id="age" type="number" min="0" step="any" placeholder="Any age"></label></div><p id="record-count" role="status"></p><div id="records" class="records"></div></section>
-</div><footer><p id="stamp"></p><p>Age bounds are in millions of years before present (Ma). The taxon count uses accepted PBDB identifiers across all ranks. Sampling and publication effort vary among collections.</p><a href="https://paleobiodb.org/">Paleobiology Database</a> · <a href="https://coolcode.ca/coalbelow/">Joggins coal seams and workings</a> <a href="https://coolcode.ca/report/?tool=fossilneighbours" referrerpolicy="no-referrer">Report an issue</a></footer></main></body></html>
+<header><nav><a href="https://coolcode.ca/">← CoolCode</a><a href="./nearby/">Search by place</a><a href="{{SOURCE_URL}}">Sources</a></nav>
+<div class="hero"><h1>{{TITLE}}</h1><p>What lived here millions of years ago? Pick a fossil or a place to see what people found in Canada.</p></div></header>
+<main id="main">
+<section class="welcome" aria-label="Choose a fossil or place">{{EXAMPLE}}</section>
+<noscript><style>.starters{display:none}</style><p>For a version without JavaScript, <a href="./records/">choose a town or rock formation in the directory</a>.</p></noscript>
+<p id="load-status" role="status"></p>
+<div id="explorer" hidden>
+<section id="time" tabindex="-1"><h2>How far back in time?</h2>
+<p>Each strip runs from the distant past to today. The dark mark spans the oldest to youngest dates in one formation, a named group of rock layers. We widen very short marks so you can see them. Pick a strip to explore its fossils.</p>
+<div id="timeline"></div><div class="ends"><span id="oldest"></span><span>Today</span></div>
+</section>
+<section id="selected" tabindex="-1" aria-labelledby="formation-title"><p class="location" id="province"></p><h2 id="formation-title" tabindex="-1"></h2>
+<p id="totals" class="totals" aria-live="polite"></p>
+<div class="controls"><label>Rock layers (formation)<select id="formation"></select></label><label>Which collection of finds?<select id="collection"></select></label></div>
+<article class="focus"><h3 id="focus-name"></h3><p id="focus-context"></p>
+<div id="finds" class="chips"></div>
+<p id="focal-profile"></p><details><summary>Original collection name and research paper</summary><div id="focus-ref"></div></details>
+</article></section>
+<section id="compare" tabindex="-1" aria-labelledby="peers-heading"><div class="section-head"><div><h2 id="peers-heading">What else lived around that time?</h2>
+<p>These Canadian collections overlap in age with the one above. Their fossils could be far apart on a map. The dates are too broad to tell whether the organisms lived at the same moment.</p></div>
+<button id="return" hidden>Back to my first collection</button></div>
+<label class="toggle"><input type="checkbox" id="environment"> Only show places with the same recorded habitat</label>
+<div id="peers" class="peers"></div></section>
+<section aria-labelledby="record-heading"><h2 id="record-heading" tabindex="-1">What did people find?</h2>
+<p id="examining"></p><p id="story"></p><p id="active-profile"></p>
+<div class="filter-row"><label>Look in<select id="scope"><option value="collection">Selected collection</option><option value="formation">All collections in the starting formation</option></select></label>
+<label>Fossil name or group<input type="search" id="search" placeholder="Try snail or Hylonomus"></label>
+<label>Millions of years ago<input id="age" type="number" min="0" step="any" placeholder="Any age"></label></div>
+<p id="record-count" role="status"></p>
+<div class="chips"><button id="clear">Show all finds here</button><a href="#compare">Compare places</a><a href="#time">Choose another time</a><a href="#main">Pick another fossil</a></div>
+<details class="guide"><summary>Why do names repeat or change?</summary>
+<p>One record (an occurrence) means a researcher reported a particular kind of fossil in a collection. Several papers can describe the same kind, so counting records cannot tell us how many individual animals or plants lived there.</p>
+<p>The Paleobiology Database (PBDB) groups records under the scientific name it currently accepts. A group (taxon) can be a species, a genus or a broader family. Open the source under a find for the original wording and identifiers. “sp.” means the species was unspecified. “n. sp.” means the author described a new species.</p>
+<p>We added everyday descriptions for selected names. A search like “reptile” only finds records with matching wording or one of these descriptions. For a more complete search, try the scientific name too.</p></details>
+<div id="records" class="records"></div></section>
+</div><footer><p id="stamp"></p><p>Ma means millions of years ago. The age filter keeps collections whose range includes the year you choose. Some places have received much more study than others.</p>
+<a href="https://paleobiodb.org/">Paleobiology Database</a> · <a href="https://coolcode.ca/coalbelow/">Joggins coal seams and workings</a> · <a href="https://coolcode.ca/report/?tool=fossilneighbours" referrerpolicy="no-referrer">Report an issue</a></footer></main></body></html>
