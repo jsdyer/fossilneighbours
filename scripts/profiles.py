@@ -273,9 +273,10 @@ def publish_profiles(stage, data, index, tool):
             cards.append('<a href="./nearby/?place=drumheller&amp;fossil=Albertosaurus#matches">'
                          f'<strong>A meat-eating dinosaur →</strong><span>Near Drumheller · Rocks dated {e(years)} million years ago</span><em>Albertosaurus</em></a>')
     locations = " ".join(link("./nearby/?"+urlencode(dict(place=p["slug"])),p["name"].split(",")[0]) for p in places)
-    return (f'<div class="starters">{"".join(cards)}</div><h2>What turned up near a town?</h2>'
-            f'<div class="chips">{locations}{link("./nearby/","Choose your own location →")}</div>'
+    return (f'<div class="starters">{"".join(cards)}</div>'
             f'<p class="example-name">{invitation}</p>'
             f'<p>{e(context)}</p><p>{link("./records/","Browse all fossil profiles")}{example_query}</p>'
+            '<h2>What turned up near a town?</h2>'
+            f'<div class="chips">{locations}{link("./nearby/","Choose your own location →")}</div>'
             f'<h2 id="famous">Familiar fossils in Canada</h2>{featured}'
             f'<p>{link("./records/famous/", "Explore all featured fossils →")}</p>')
