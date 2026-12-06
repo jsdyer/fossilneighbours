@@ -216,10 +216,10 @@ def publish_profiles(stage, data, index, tool):
         out.parent.mkdir(parents=True, exist_ok=True)
         canonical = base + path
         meta = f'<meta name="description" content="{e(description)}"><link rel="canonical" href="{e(canonical)}">'
-        nav = link(root, "Fossil Neighbours") + link(root+"records/", "All fossil profiles")
+        nav = f'<a class="brand" href="{root}"><img src="{root}fossil.svg" alt="" width="44" height="44">Fossil Neighbours</a>' + link(root+"nearby/", "Search by place") + link(root+"records/", "All fossil profiles")
         date = e(index["retrieved"])
         html = f'''<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{e(title)} · Fossil Neighbours</title>{meta}<link rel="stylesheet" href="{root}style.css">
+<title>{e(title)} · Fossil Neighbours</title>{meta}<meta name="theme-color" content="#46352a"><link rel="icon" type="image/svg+xml" href="{root}fossil.svg"><link rel="stylesheet" href="{root}style.css?v=2">
 <script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script></head><body data-tool="fossilneighbours" class="profile">
 <a class="skip" href="#main">Skip to record</a><header><nav aria-label="Fossil Neighbours">{nav}</nav></header>
 <main id="main"><h1>{e(title)}</h1>{body}
