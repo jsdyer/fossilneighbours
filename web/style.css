@@ -103,7 +103,7 @@ nav { gap:.6rem 1.35rem; justify-content:flex-start }
 nav a:first-child { margin-right:auto }
 .brand,.identity { display:flex; align-items:center; gap:.85rem }
 .brand { font:600 1.25rem/1.1 Georgia,serif; letter-spacing:-.02em }
-.identity { gap:1.25rem }
+.identity { gap:1.25rem; align-items:flex-start }
 .identity img,.brand img { flex:none; border-radius:21%; box-shadow:0 0 0 1px #efc88b75 }
 .kicker { font:700 .73rem/1.4 system-ui,sans-serif; letter-spacing:.17em; color:var(--accent); text-transform:uppercase }
 .hero { padding-block:1.5rem 1.7rem }
