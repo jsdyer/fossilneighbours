@@ -117,7 +117,7 @@ async function start() {
     el("finds").append(all);
     el("focus-context").textContent = [years(c), habitat(c)].join(" · ");
     el("focus-ref").replaceChildren(c.name+" · "+c.interval+" · "+(c.env || "Environment unrecorded")+" · ",link("Collection " + c.id, recordURL("Collection", c.id)), " · ", reference(c.ref));
-    el("focal-profile").replaceChildren(link("Read this collection’s fossil profile", "./records/collections/" + c.id + "/"));
+    el("focal-profile").replaceChildren(link("Read this collection’s fossil profile", "./records/collections/" + c.id + "/"), " · ", link("Compare the mapped rocks", "#rocks-"+c.id));
     const peers = c.peers[env.checked ? "environment" : "age"];
     el("peers").replaceChildren(...peers.map(id => {
       const p = collections.get(id), b = element("button", "");

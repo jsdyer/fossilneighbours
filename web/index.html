@@ -1,13 +1,50 @@
 <!doctype html>
 <html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>What fossils have people found in Canada? · Fossil Neighbours</title>
-<meta name="description" content="{{DESCRIPTION}}"><meta name="theme-color" content="#46352a"><link rel="icon" type="image/svg+xml" href="./fossil.svg"><link rel="stylesheet" href="./style.css?v=2">
-<script type="module" src="./app.mjs?v=2"></script><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
+<meta name="description" content="{{DESCRIPTION}}"><meta name="theme-color" content="#46352a"><link rel="icon" type="image/svg+xml" href="./fossil.svg"><link rel="stylesheet" href="./style.css?v=3">
+<script type="module" src="./app.mjs?v=3"></script><script type="module" src="./rocks.mjs"></script><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
 <link rel="canonical" href="https://coolcode.ca/fossilneighbours/"></head>
 <body data-tool="{{TOOL_ID}}"><a class="skip" href="#main">Skip to collections</a>
-<header><nav><a href="https://coolcode.ca/">← CoolCode</a><a href="./nearby/">Search by place</a><a href="{{SOURCE_URL}}">Sources</a></nav>
+<header><nav><a href="https://coolcode.ca/">← CoolCode</a><a href="./nearby/">Search by place</a><a href="#rocks" id="rock-tab" hidden>Compare rock maps</a><a href="{{SOURCE_URL}}">Sources</a></nav>
 <div class="hero"><div class="identity"><img src="./fossil.svg" alt="" width="82" height="82"><div><span class="kicker">Canadian fossil collections</span><h1>{{TITLE}}</h1></div></div><p>What lived here millions of years ago? Find <a href="./records/famous/t-rex/">T. rex</a>, a <a href="./records/famous/woolly-mammoth/">woolly mammoth</a> or a <a href="./records/famous/sabre-toothed-cat/">sabre-toothed cat</a> in Canada. <a href="./records/famous/">See all featured fossils →</a></p></div></header>
 <main id="main">
+<section id="rocks" aria-labelledby="rock-title" hidden>
+ <a href="#main">← Back to fossil collections</a>
+ <h2 id="rock-title">Do the mapped rocks fit the fossil’s age?</h2>
+ <p>Start with a Canadian fossil collection. Compare its age with the rock units mapped at its location and at a second point anywhere in the world.</p>
+ <form id="rock-form" hidden>
+  <div class="rock-pair">
+   <div>
+    <label>Find a collection by name, formation, fossil or ID<input type="search" id="rock-query" placeholder="Try Joggins or Albertosaurus"></label>
+    <label>Canadian collection<select id="rock-site" required></select></label>
+    <div class="chips"><button type="button" id="rock-prev">Previous</button><button type="button" id="rock-next">Next</button></div>
+    <small id="rock-count"></small>
+   </div>
+   <div>
+    <label>Compare with<select id="rock-place"></select></label>
+    <div id="rock-custom" hidden>
+     <label>Latitude<input type="number" id="rock-lat" step="any" min="-90" max="90"></label>
+     <label>Longitude<input type="number" id="rock-lon" step="any" min="-180" max="180"></label>
+    </div>
+    <p id="rock-point"></p>
+   </div>
+  </div>
+  <p id="rock-fossils"></p>
+  <p>Only Compare maps sends the two points to Macrostrat. Use public coordinates. Fossil filters stay on this device.</p>
+  <button id="rock-go" type="submit">Compare maps ↗</button>
+ </form>
+ <p id="rock-status" role="status"></p>
+ <div id="rock-result" hidden>
+  <h3 id="rock-heading"></h3>
+  <p id="rock-insight" aria-live="polite"></p>
+  <div id="rock-strips"></div>
+  <p>Ma means millions of years ago. The strips share a scale from the oldest date at left to today at right. Very short ranges have a minimum visible width.</p>
+  <div id="rock-data" class="rock-pair"></div>
+ </div>
+ <p>Maps at different scales can show different layers. Younger deposits may cover a fossil bed. A matching age cannot establish that two sites have the same formation or fossils. Collection coordinates are approximate and do not imply access.</p>
+ <p><a href="https://macrostrat.org/about">Macrostrat</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Adapted map descriptions and age comparisons use the original references listed with each unit. Fossil ages come from the Paleobiology Database (PBDB).</p>
+</section>
+<div id="collection-view">
 <section class="welcome" aria-label="Choose a fossil or place"><h2 class="opening">Start with a discovery</h2>{{EXAMPLE}}</section>
 <noscript><style>.starters{display:none}</style><p>For a version without JavaScript, <a href="./records/">choose a town or rock formation in the directory</a>.</p></noscript>
 <p id="load-status" role="status"></p>
@@ -40,5 +77,5 @@
 <p>The Paleobiology Database (PBDB) groups records under the scientific name it currently accepts. A group (taxon) can be a species, a genus or a broader family. Open the source under a find for the original wording and identifiers. “sp.” means the species was unspecified. “n. sp.” means the author described a new species.</p>
 <p>We added everyday descriptions for selected names. A search like “reptile” only finds records with matching wording or one of these descriptions. For a more complete search, try the scientific name too.</p></details>
 <div id="records" class="records"></div></section>
-</div><footer><p id="stamp"></p><p>Ma means millions of years ago. The age filter keeps collections whose range includes the year you choose. Some places have received much more study than others.</p>
+</div></div><footer><p id="stamp"></p><p>Ma means millions of years ago. The age filter keeps collections whose range includes the year you choose. Some places have received much more study than others.</p>
 <a href="https://paleobiodb.org/">Paleobiology Database</a> · <a href="https://coolcode.ca/coalbelow/">Joggins coal seams and workings</a> · <a href="https://coolcode.ca/report/?tool=fossilneighbours" referrerpolicy="no-referrer">Report an issue</a></footer></main></body></html>

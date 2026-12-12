@@ -53,6 +53,9 @@ async function start() {
         make("strong",r.name),
         make("small", [r.formation, r.province].filter(Boolean).join(" · ")), a,
       );
+      const rocks=make("a","Compare rock maps");
+      rocks.href="../#rocks-"+r.id;
+      td.append(make("br"),rocks);
       const names = make("td");
       if (r.fossils.length) {
         const details = make("details");

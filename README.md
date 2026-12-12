@@ -3,7 +3,7 @@
 [Explore the fossil collections](https://coolcode.ca/fossilneighbours/)
 
 <!-- coolcode:guide -->
-Start at Scotty’s T. rex site in Saskatchewan and follow Triceratops to other Canadian collections. In Yukon, look for the woolly mammoth, mastodon and giant beaver in one Old Crow River collection. Pick a town to search nearby finds or compare the ages of the Joggins and Haslam rocks.
+Start at Scotty’s T. rex site in Saskatchewan and follow Triceratops to other Canadian collections. In Yukon, look for the woolly mammoth, mastodon and giant beaver in one Old Crow River collection. Pick a town to search nearby finds or compare the ages of the Joggins and Haslam rocks. Open Compare rock maps to check whether the mapped rock matches a fossil collection’s age and compare it with another point worldwide.
 <!-- /coolcode:guide -->
 
 ## Familiar fossils
@@ -31,9 +31,21 @@ Choose a collection to read its occurrence records and source papers. Select “
 
 The [national search](https://coolcode.ca/fossilneighbours/nearby/) accepts any latitude, longitude and radius up to 20,020 km. Distance uses each collection’s published modern coordinates and a 6,371 km spherical Earth. Age filters include both geological bounds. Text matches collection names, formation, source region labels and fossil names. Fossil-name counts ordinarily use the accepted taxon name, falling back to the reported identification if no accepted name is available. A name can represent a family or genus as well as a species. The result count for a matched collection includes all of its occurrences. Spatial precision and database coverage vary. A coordinate in a scientific publication does not establish public access to a site.
 
-The source downloads include [all Canadian collections](https://paleobiodb.org/data1.2/colls/list.json?cc=CA&show=loc,strat&limit=all) and [all Canadian occurrences](https://paleobiodb.org/data1.2/occs/list.json?cc=CA&limit=all). Each national collection links to its PBDB record, with published source information and identifiers. The national harvest reconciles every occurrence against its collection’s reported count and writes a separate success date and coverage totals to `data/nearby-status.json`. The main tool loads the national index only on the nearby search page. Coordinates and filter text stay on the device.
+The source downloads include [all Canadian collections](https://paleobiodb.org/data1.2/colls/list.json?cc=CA&show=loc,strat&limit=all) and [all Canadian occurrences](https://paleobiodb.org/data1.2/occs/list.json?cc=CA&limit=all). Each national collection links to its PBDB record, with published source information and identifiers. The national harvest reconciles every occurrence against its collection’s reported count and writes a separate success date and coverage totals to `data/nearby-status.json`. The nearby search and rock comparison load the national index on demand. Coordinates and filter text stay on the device.
+
+## Compare rock maps
+
+Choose [Compare rock maps](https://coolcode.ca/fossilneighbours/#rocks-28069) from the header, the selected formation collection or any interactive nearby result. Start at Joggins or filter the Canadian index by formation, published fossil name, collection, region or ID. The selector shows 50 matches at a time. Change the comparison point to Glasgow, Vancouver, Edinburgh or any public decimal coordinate and press **Compare maps**. The two map menus change layers without another request.
+
+The strips compare the published PBDB fossil interval with the ages of the two selected map units. Each shared interval uses the smaller older bound and the larger younger bound, including a shared endpoint. Missing ages remain unknown. A modern map can show younger cover over an older fossil bed. Scale, location precision and depositional history matter. An overlap alone cannot establish a shared rock formation, habitat or fossils at the second location.
+
+**Reusable public API** — [Macrostrat v2 geologic map units](https://www.macrostrat.org/docs/data-services), anonymous `GET https://macrostrat.org/api/geologic_units/map?lat=45.698612&lng=-64.451385&response=long`. Read `success.data` by modern decimal latitude and longitude. Keep `map_id`, `name`, `lith`, `descrip`, `scale`, the `b_age` and `t_age` bounds in Ma and link `source_id` to `success.refs`. This adapter can supply point geology for other educational maps. Follow [Macrostrat attribution guidance](https://macrostrat.org/about), cite the original source maps shown with each unit, and retain [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) with changes identified. The app formats and compares the age bounds independently. Browser-origin requests worked without a key or signup on 2026-12-12.
+
+The monthly Canadian index remains local. Map queries run only when requested. They send the selected PBDB coordinates and the comparison coordinates to Macrostrat, omitting credentials and referrer. They never send fossil searches or the nearby search origin. No custom coordinates are written to the URL. A direct link such as `#rocks-28069` sets only a public PBDB ID. If a new request fails the prior display remains labelled.
 
 ## Expand or customize
+
+Add public map comparison presets to `web/rock-places.json` with `name`, `latitude` and `longitude`. The first starts selected. Point and age validation lives in `web/rock-model.mjs`. The live view in `web/rocks.mjs` opens the national collection index on demand. These changes require only the offline build and normal Pages publish.
 
 Edit `web/nearby-places.json` to add a named starting point and a static results page under `records/nearby/<slug>/`. Set a unique slug, label, decimal latitude and longitude, and radius in kilometres. The default example is the first place listed. Run the offline build to regenerate the saved comparisons. To extend the separate formation-comparison mode, edit the formation/province pairs in `scripts/refresh.py`, refresh both data products, test, then push to main. The existing monthly collector updates both editions without keys.
 

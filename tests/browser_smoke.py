@@ -154,6 +154,30 @@ def main():
                 expect(static.get_by_role("heading",level=1)).to_contain_text("Ottawa")
                 expect(static.locator("main")).to_contain_text("Frequently recorded fossil names")
                 assert static.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+                calls=[]
+                def macro(route):
+                    calls.append(route.request.url)
+                    data={"success":{"v":2,"license":"CC-BY 4.0","data":[
+                       {"map_id":101,"source_id":1,"name":"Example unit","scale":"medium","b_age":323.2,"t_age":298.9},
+                       {"map_id":102,"source_id":1,"name":"Other unit","scale":"small","b_age":12.0,"t_age":0}
+                    ],"refs":{"1":"Test map source"}}}
+                    route.fulfill(json=data,headers={"Access-Control-Allow-Origin":"*"})
+                page.route("https://macrostrat.org/**",macro)
+                page.goto(url+"#rocks-28069")
+                expect(page.locator("#rock-site")).to_have_value("28069")
+                assert not calls
+                page.click("#rock-go")
+                expect(page.locator("#rock-data")).to_contain_text("Test map source")
+                assert len(calls)==2
+                page.select_option("#unit-1","1")
+                expect(page.locator("#rock-insight")).to_contain_text("No overlap")
+                page.fill("#rock-query","Traskasaura")
+                expect(page.locator("#rock-count")).to_contain_text("matches")
+                assert len(calls)==2
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                page.screenshot(path=str(screenshots / "rock-maps.png"))
+                page.locator("#rocks a").first.click()
+                expect(page.locator("#explorer")).to_be_visible()
                 assert not errors, errors
                 browser.close()
             print("Browser checks passed: source records, connected age peers, restored search, mobile profiles and the script-free directory")

@@ -22,7 +22,10 @@
     "sabre-toothed cat",
     "dire wolf",
     "Tiktaalik",
-    "giant beaver"
+    "giant beaver",
+    "Macrostrat",
+    "rock maps",
+    "geological ages"
   ],
   "icon": "layers",
   "url": "/fossilneighbours/",
@@ -30,8 +33,8 @@
   "hosting": "project",
   "access": "browser",
   "data_info": {
-    "mode": "snapshot",
-    "detail": "Paleobiology Database collections and occurrences cover Canada, with additional source papers and age comparisons for the Joggins and Haslam formations.",
+    "mode": "mixed",
+    "detail": "Monthly Canadian PBDB collections and fossil records. Compare collection ages with live Macrostrat rock maps at a Canadian collection and a second point worldwide.",
     "cadence": "Monthly",
     "probes": [
       {

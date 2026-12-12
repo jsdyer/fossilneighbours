@@ -1,0 +1,12 @@
+[
+  {"name":"Edinburgh · Scotland","latitude":55.9533,"longitude":-3.1883},
+  {"name":"Glasgow · Scotland","latitude":55.8642,"longitude":-4.2518},
+  {"name":"Vancouver · Canada","latitude":49.2827,"longitude":-123.1207},
+  {"name":"Halifax · Canada","latitude":44.6488,"longitude":-63.5752},
+  {"name":"Drumheller · Canada","latitude":51.465,"longitude":-112.71},
+  {"name":"Lyme Regis · England","latitude":50.725,"longitude":-2.934},
+  {"name":"Cape Town · South Africa","latitude":-33.9249,"longitude":18.4241},
+  {"name":"Tokyo · Japan","latitude":35.6762,"longitude":139.6503},
+  {"name":"Buenos Aires · Argentina","latitude":-34.6037,"longitude":-58.3816},
+  {"name":"Sydney · Australia","latitude":-33.8688,"longitude":151.2093}
+]

@@ -125,6 +125,6 @@ def publish_nearby(stage, base, sitemap):
         "What fossils turned up near you?",
         "Choose a town or enter coordinates. The search starts with the area around your chosen point. Change the distance or try a name such as Albertosaurus.",
         tour + body,
-        '<script type="module" src="../nearby.mjs?v=2"></script>',
+        '<script type="module" src="../nearby.mjs?v=3"></script>',
     )
     return tour + "<h2>Nearby fossil collections</h2>" + directory, featured

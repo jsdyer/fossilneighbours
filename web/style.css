@@ -135,3 +135,19 @@ header a:focus-visible { outline-color:var(--accent) }
   .hero p { margin-top:.8rem }
   .starters strong { font-size:1.12rem }
 }
+
+#rocks{margin:0;scroll-margin-top:1rem;overflow-wrap:anywhere}
+#rocks h2{margin-top:1rem}
+.rock-pair{display:grid;gap:1rem;grid-template-columns:repeat(2,minmax(0,1fr))}
+.rock-pair>div{padding:1rem;border-radius:.55rem;background:var(--card);border:1px solid var(--line)}
+.rock-pair label{margin-bottom:.65rem}
+.rock-pair select,.rock-pair input{width:100%;min-width:0}
+#rock-custom input{padding:.5rem;border:1px solid var(--line);border-radius:.35rem}
+#rock-go{background:var(--hero);color:white}
+#rock-form button:disabled{opacity:.5;cursor:default}
+#rock-insight{background:var(--tint);padding:.8rem;border-left:4px solid var(--accent)}
+#rock-strips div{margin:.55rem 0;border-bottom:1px solid var(--line)}
+#rock-strips i{display:block;min-width:3px;height:12px;background:var(--link);border-radius:.15rem;margin-block:.3rem}
+#rock-strips div:first-child i{background:#a14d23}
+#rock-result small{display:block;line-height:1.5}
+@media(max-width:680px){.rock-pair{grid-template-columns:minmax(0,1fr)}}
