@@ -1,7 +1,7 @@
 {
   "id": "fossilneighbours",
   "title": "Fossil Neighbours",
-  "description": "Find T. rex, a woolly mammoth or a sabre-toothed cat in Canadian fossil collections. See what else turned up together, compare rock ages or search near a town.",
+  "description": "Explore Canadian dinosaur and mammoth finds, search near a town or match fossils to the age of rocks around the world.",
   "category": "places",
   "tags": [
     "paleontology",
@@ -25,7 +25,8 @@
     "giant beaver",
     "Macrostrat",
     "rock maps",
-    "geological ages"
+    "geological ages",
+    "Geological time machine"
   ],
   "icon": "layers",
   "url": "/fossilneighbours/",
@@ -34,7 +35,7 @@
   "access": "browser",
   "data_info": {
     "mode": "mixed",
-    "detail": "Monthly Canadian PBDB collections and fossil records. Compare collection ages with live Macrostrat rock maps at a Canadian collection and a second point worldwide.",
+    "detail": "Canadian Paleobiology Database collections and Macrostrat geological maps, with saved examples and optional live point lookups.",
     "cadence": "Monthly",
     "probes": [
       {

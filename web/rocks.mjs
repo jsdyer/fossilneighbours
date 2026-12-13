@@ -132,7 +132,13 @@ function init([rows,places,info]){
 }
 async function openPanel(){
   const match=/^#rocks(?:-(\d+))?$/.exec(location.hash);
-  document.getElementById('collection-view').hidden=!!match;
+  const journey=/^#ages(?:\?|$)/.test(location.hash);
+  document.getElementById('ages').hidden=!journey;
+  document.getElementById('collection-view').hidden=!!match||journey;
+  for(const [key,chosen] of [['age-tab',journey],['rock-tab',!!match]]) {
+    const tab=document.getElementById(key);
+    if(chosen)tab.setAttribute('aria-current','page');else tab.removeAttribute('aria-current');
+  }
   document.getElementById('rocks').hidden=!match;
   if(!match)return;
   document.getElementById('rocks').scrollIntoView();

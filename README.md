@@ -4,6 +4,7 @@
 
 <!-- coolcode:guide -->
 Start at Scotty’s T. rex site in Saskatchewan and follow Triceratops to other Canadian collections. In Yukon, look for the woolly mammoth, mastodon and giant beaver in one Old Crow River collection. Pick a town to search nearby finds or compare the ages of the Joggins and Haslam rocks. Open Compare rock maps to check whether the mapped rock matches a fossil collection’s age and compare it with another point worldwide.
+In Geological time machine, choose Drumheller and the Horseshoe Canyon Formation. Search for Albertosaurus or move the slider through the age of the layer. Switch to a rock unit in another country to see which Canadian finds overlap its age.
 <!-- /coolcode:guide -->
 
 ## Familiar fossils
@@ -74,3 +75,11 @@ Public GitHub repositories can have scheduled workflows disabled after 60 days o
 
 This is an interim mitigation, not a scheduling guarantee: GitHub does not document active-workflow renewal as a permanent exemption, and scheduled runs can be delayed or dropped. A scheduler on our own Linux server is the planned independent trigger. The guard does not collect data, create dummy commits, or change source/check timestamps; successful collection and published data freshness still need monitoring.
 <!-- /schedule-reliability -->
+
+## [Geological time machine](https://coolcode.ca/fossilneighbours/#ages)
+
+Choose a saved map point or enter public coordinates. Maps from [Macrostrat](https://macrostrat.org/) use CC BY 4.0. Source references, map IDs, geographic scale labels and retrieval times remain with each unit. The existing public PBDB collection index supplies Canadian ranges, approximate coordinates, names and original collection links. A map offers context, not access or prospecting guidance.
+
+Age comparisons in Ma include both bounds. Whole-range mode includes every Canadian collection with an intersecting published age range. Each of the 31 equally spaced positions counts collections containing that age, including broad dates, in the filtered result. Map units without numerical bounds or citations are omitted. The regional filter consolidates clear spelling variants and older names. The original wording appears on changed entries. Multi-region and unclear rows stay in the results without counting toward the number of individually named provinces and territories. Counts describe database coverage, never abundance. Modern great-circle distances sort the matching records. World locations compare to Canadian collections throughout.
+
+Run `python3 scripts/age_maps.py` to update the saved points in `web/data/age-maps.json` from `nearby-places.json` and `rock-places.json`. Use unique first words for additional international names. This historical edition is independent of PBDB updates. Preset comparisons place filters, unit and age in the shareable URL fragment. Custom coordinate lookup sends only the entered point to Macrostrat on explicit submission and stays out of the shared URL. It never uploads fossil search text.

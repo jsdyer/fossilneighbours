@@ -20,7 +20,9 @@ export function layers(response) {
   const body=response?.success;
   if(!Array.isArray(body?.data)||body.v!==2||body.license!=='CC-BY 4.0')
     throw Error('Unexpected map data or licence.');
-  return body.data.map(r=>{
+  const cited=body.data.filter(r=>typeof body.refs?.[r?.source_id]==='string'&&body.refs[r.source_id].trim());
+  if(body.data.length&&!cited.length)throw Error('Map source reference unavailable.');
+  return cited.map(r=>{
     const reference=body.refs?.[r?.source_id];
     if(!Number.isInteger(r?.map_id)||typeof reference!=='string'||!reference.trim())
       throw Error('Map source reference unavailable.');

@@ -1,13 +1,51 @@
 <!doctype html>
 <html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>What fossils have people found in Canada? · Fossil Neighbours</title>
-<meta name="description" content="{{DESCRIPTION}}"><meta name="theme-color" content="#46352a"><link rel="icon" type="image/svg+xml" href="./fossil.svg"><link rel="stylesheet" href="./style.css?v=3">
-<script type="module" src="./app.mjs?v=3"></script><script type="module" src="./rocks.mjs"></script><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
+<meta name="description" content="{{DESCRIPTION}}"><meta name="theme-color" content="#46352a"><link rel="icon" type="image/svg+xml" href="./fossil.svg"><link rel="stylesheet" href="./style.css?v=4">
+<script type="module" src="./app.mjs?v=3"></script><script type="module" src="./rocks.mjs?v=4"></script><script type="module" src="./ages.mjs"></script><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
 <link rel="canonical" href="https://coolcode.ca/fossilneighbours/"></head>
 <body data-tool="{{TOOL_ID}}"><a class="skip" href="#main">Skip to collections</a>
-<header><nav><a href="https://coolcode.ca/">← CoolCode</a><a href="./nearby/">Search by place</a><a href="#rocks" id="rock-tab" hidden>Compare rock maps</a><a href="{{SOURCE_URL}}">Sources</a></nav>
+<header><nav><a href="https://coolcode.ca/">← CoolCode</a><a href="./nearby/">Search by place</a><a href="#ages" id="age-tab">Geological time machine</a><a href="#rocks" id="rock-tab" hidden>Compare rock maps</a><a href="{{SOURCE_URL}}">Sources</a></nav>
 <div class="hero"><div class="identity"><img src="./fossil.svg" alt="" width="82" height="82"><div><span class="kicker">Canadian fossil collections</span><h1>{{TITLE}}</h1></div></div><p>What lived here millions of years ago? Find <a href="./records/famous/t-rex/">T. rex</a>, a <a href="./records/famous/woolly-mammoth/">woolly mammoth</a> or a <a href="./records/famous/sabre-toothed-cat/">sabre-toothed cat</a> in Canada. <a href="./records/famous/">See all featured fossils →</a></p></div></header>
 <main id="main">
+<section id="ages" hidden>
+<a href="#main">← Back to fossil collections</a>
+<h2>What Canadian fossils match the age of these rocks?</h2>
+<p>Choose a point and a mapped layer. Move through its age range and see which Canadian collections could overlap it in time.</p>
+<p role="status" id="age-status">Opening the local map and fossil archives…</p>
+<div id="age-panel" hidden>
+<div class="rock-pair">
+<div><label>Point on the map<select id="age-place"></select></label>
+<form hidden id="age-custom">
+<label>Latitude<input id="age-lat" type="number" step="any" min="-90" max="90" required></label>
+<label>Longitude<input id="age-lon" type="number" step="any" min="-180" max="180" required></label>
+<p>Look up map sends these coordinates to Macrostrat. Use a public location. The saved points work locally.</p>
+<button id="age-go">Look up map</button>
+</form>
+<label>Mapped rock unit<select id="age-unit"></select></label></div>
+<div id="age-info"></div></div>
+<div id="age-result">
+<div class="chips">
+<label>Collections in<select id="age-province"><option value="">All Canada</option></select></label>
+<label>Fossil, formation or place<input type="search" id="age-query" placeholder="Try Albertosaurus"></label>
+</div>
+<div class="age-chart">
+<h3>Collections overlapping each date</h3>
+<div id="age-bars" role="group" aria-label="Select a geological age"></div>
+<div class="age-axis"><small id="age-older"></small><small id="age-younger"></small></div>
+<label>Move through time <b id="age-moment"></b><input type="range" min="0" max="30" step="1" value="15" id="age-slider"></label>
+<label class="age-check"><input type="checkbox" id="age-slice"> Limit results to this age</label>
+<p id="age-summary" aria-live="polite"></p>
+<a id="age-link">Link to this comparison</a>
+</div>
+<p>Ma means millions of years ago. A collection with a broad date range can appear in many bars. The bars show dating uncertainty and the records available, not how many animals lived then. Distance uses modern locations.</p>
+<div class="chips"><button id="age-prev">Previous</button><span id="age-range"></span><button id="age-next">Next</button></div>
+<div id="age-list"></div>
+</div>
+<p>A match in age cannot tell us that a fossil lived at the selected location. Different map scales can show different strata. Only units with a cited source and a numerical age are included. Published collection locations are approximate.</p>
+<p><a href="https://macrostrat.org/about">Macrostrat</a> map units and ages adapted under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Sources appear with each layer. Fossils from the <a href="https://paleobiodb.org/">Paleobiology Database and its contributors</a> · <span id="age-stamp"></span>.</p>
+</div>
+</section>
 <section id="rocks" aria-labelledby="rock-title" hidden>
  <a href="#main">← Back to fossil collections</a>
  <h2 id="rock-title">Do the mapped rocks fit the fossil’s age?</h2>

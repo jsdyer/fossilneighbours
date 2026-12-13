@@ -151,3 +151,25 @@ header a:focus-visible { outline-color:var(--accent) }
 #rock-strips div:first-child i{background:#a14d23}
 #rock-result small{display:block;line-height:1.5}
 @media(max-width:680px){.rock-pair{grid-template-columns:minmax(0,1fr)}}
+nav{flex-wrap:wrap;gap:.6rem 1.25rem}
+nav a[aria-current]{border-bottom:3px solid var(--accent)}
+#ages{margin:0;scroll-margin-top:1.2rem;overflow-wrap:anywhere}
+#ages h2{margin-top:1rem}
+#ages .chips{align-items:end;flex-wrap:wrap;margin:1rem 0}
+#ages .chips label{flex:1 1 13rem}
+#ages input[type=number]{padding:.6em}
+#age-info small{font-size:.83rem}
+#age-info small:last-child{display:block}
+.age-chart{background:var(--card);border:1px solid var(--line);border-radius:.55rem;padding:1rem}
+#age-bars{height:clamp(100px,16vw,166px);display:flex;gap:2px;border-bottom:1px solid var(--line);margin-top:1rem}
+#age-bars button{display:flex;align-items:end;min-width:0;min-height:0;flex:1;border:0;padding:0;background:var(--tint);border-radius:.1rem}
+#age-bars span{display:block;width:100%;background:var(--link)}
+#age-bars :is(button:hover,button[aria-pressed=true]) span{background:#aa481a}
+#age-bars button[aria-pressed=true]{box-shadow:inset 0 0 0 2px #aa481a}
+.age-axis{display:flex;justify-content:space-between}
+.age-chart label{display:flex;align-items:center;flex-wrap:wrap;margin:.5rem 0}
+.age-chart input[type=range]{flex:1 1 15rem;accent-color:var(--link)}
+#age-summary{background:var(--tint);padding:.75rem;border-left:4px solid var(--accent)}
+#age-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:.8rem}
+#age-list article{margin:0;background:var(--card);padding:1rem;border:1px solid var(--line);border-radius:.5rem;min-width:0}
+#age-list details{margin:1rem 0}
